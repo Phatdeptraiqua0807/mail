@@ -1084,6 +1084,7 @@ mod tests {
             let Ok(catalog) = std::fs::read_to_string(catalog) else {
                 continue;
             };
+            let catalog = catalog.replace("\r\n", "\n");
             for entry in catalog.split("\n\n") {
                 let field = |name: &str| {
                     entry
